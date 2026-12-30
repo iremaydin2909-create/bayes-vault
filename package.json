@@ -1,0 +1,16 @@
+{
+  "name": "bayes-vault",
+  "version": "1.0.0",
+  "description": "Gürültülü ve aldatıcı bir kasaya karşı Bayesçi çıkarım oyunu",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --test",
+    "experiment": "node scripts/experiment.mjs",
+    "build": "node scripts/build-single.mjs"
+  },
+  "devDependencies": { "esbuild": "^0.25.0" }
+}

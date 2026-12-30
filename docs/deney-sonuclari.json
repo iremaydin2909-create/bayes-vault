@@ -1,0 +1,201 @@
+{
+  "vakaSayisi": 5000,
+  "tohum": 1214,
+  "stratejiler": {
+    "temel": {
+      "ortak": {
+        "dogruluk": 0.9252,
+        "standartHata": 0.0037,
+        "ortalamaGuven": 0.9248,
+        "harcananEnerji": 4.84
+      },
+      "kural": {
+        "dogruluk": 0.927,
+        "standartHata": 0.0037,
+        "ortalamaGuven": 0.9263,
+        "harcananEnerji": 4.85
+      },
+      "rastgele": {
+        "dogruluk": 0.8078,
+        "standartHata": 0.0056,
+        "ortalamaGuven": 0.8071,
+        "harcananEnerji": 6.67
+      }
+    },
+    "gurultulu": {
+      "ortak": {
+        "dogruluk": 0.855,
+        "standartHata": 0.005,
+        "ortalamaGuven": 0.8533,
+        "harcananEnerji": 18.73
+      },
+      "kural": {
+        "dogruluk": 0.855,
+        "standartHata": 0.005,
+        "ortalamaGuven": 0.8533,
+        "harcananEnerji": 18.73
+      },
+      "rastgele": {
+        "dogruluk": 0.7698,
+        "standartHata": 0.006,
+        "ortalamaGuven": 0.7678,
+        "harcananEnerji": 22.68
+      }
+    },
+    "aldatici": {
+      "ortak": {
+        "dogruluk": 0.836,
+        "standartHata": 0.0052,
+        "ortalamaGuven": 0.8374,
+        "harcananEnerji": 11.16
+      },
+      "kural": {
+        "dogruluk": 0.8238,
+        "standartHata": 0.0054,
+        "ortalamaGuven": 0.8311,
+        "harcananEnerji": 11.27
+      },
+      "rastgele": {
+        "dogruluk": 0.731,
+        "standartHata": 0.0063,
+        "ortalamaGuven": 0.7257,
+        "harcananEnerji": 13.63
+      }
+    }
+  },
+  "gurultuDuyarliligi": [
+    {
+      "varsayilan": 0.28,
+      "gercek": 0.13,
+      "dogruluk": 0.9692,
+      "standartHata": 0.0024,
+      "ortalamaGuven": 0.9494,
+      "harcananEnerji": 14.22
+    },
+    {
+      "varsayilan": 0.28,
+      "gercek": 0.18,
+      "dogruluk": 0.9504,
+      "standartHata": 0.0031,
+      "ortalamaGuven": 0.9355,
+      "harcananEnerji": 15.45
+    },
+    {
+      "varsayilan": 0.28,
+      "gercek": 0.23,
+      "dogruluk": 0.9296,
+      "standartHata": 0.0036,
+      "ortalamaGuven": 0.9054,
+      "harcananEnerji": 17.06
+    },
+    {
+      "varsayilan": 0.28,
+      "gercek": 0.28,
+      "dogruluk": 0.855,
+      "standartHata": 0.005,
+      "ortalamaGuven": 0.8533,
+      "harcananEnerji": 18.73
+    },
+    {
+      "varsayilan": 0.28,
+      "gercek": 0.33,
+      "dogruluk": 0.7204,
+      "standartHata": 0.0063,
+      "ortalamaGuven": 0.7904,
+      "harcananEnerji": 20.1
+    },
+    {
+      "varsayilan": 0.28,
+      "gercek": 0.38,
+      "dogruluk": 0.5364,
+      "standartHata": 0.0071,
+      "ortalamaGuven": 0.7317,
+      "harcananEnerji": 21
+    },
+    {
+      "varsayilan": 0.28,
+      "gercek": 0.43,
+      "dogruluk": 0.3498,
+      "standartHata": 0.0067,
+      "ortalamaGuven": 0.7027,
+      "harcananEnerji": 21.5
+    }
+  ],
+  "butceDuyarliligi": [
+    {
+      "butce": 6,
+      "eig": {
+        "dogruluk": 0.5186,
+        "standartHata": 0.0071,
+        "ortalamaGuven": 0.5272,
+        "harcananEnerji": 6
+      },
+      "rastgele": {
+        "dogruluk": 0.4388,
+        "standartHata": 0.007,
+        "ortalamaGuven": 0.4413,
+        "harcananEnerji": 6
+      }
+    },
+    {
+      "butce": 12,
+      "eig": {
+        "dogruluk": 0.6842,
+        "standartHata": 0.0066,
+        "ortalamaGuven": 0.6842,
+        "harcananEnerji": 11.75
+      },
+      "rastgele": {
+        "dogruluk": 0.5882,
+        "standartHata": 0.007,
+        "ortalamaGuven": 0.5857,
+        "harcananEnerji": 11.99
+      }
+    },
+    {
+      "butce": 18,
+      "eig": {
+        "dogruluk": 0.7754,
+        "standartHata": 0.0059,
+        "ortalamaGuven": 0.7815,
+        "harcananEnerji": 15.94
+      },
+      "rastgele": {
+        "dogruluk": 0.6896,
+        "standartHata": 0.0065,
+        "ortalamaGuven": 0.6909,
+        "harcananEnerji": 17.7
+      }
+    },
+    {
+      "butce": 24,
+      "eig": {
+        "dogruluk": 0.855,
+        "standartHata": 0.005,
+        "ortalamaGuven": 0.8533,
+        "harcananEnerji": 18.73
+      },
+      "rastgele": {
+        "dogruluk": 0.7698,
+        "standartHata": 0.006,
+        "ortalamaGuven": 0.7678,
+        "harcananEnerji": 22.68
+      }
+    },
+    {
+      "butce": 30,
+      "eig": {
+        "dogruluk": 0.892,
+        "standartHata": 0.0044,
+        "ortalamaGuven": 0.8936,
+        "harcananEnerji": 20.53
+      },
+      "rastgele": {
+        "dogruluk": 0.8116,
+        "standartHata": 0.0055,
+        "ortalamaGuven": 0.8163,
+        "harcananEnerji": 26.65
+      }
+    }
+  ]
+}
