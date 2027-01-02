@@ -139,7 +139,6 @@ bayes-vault/
 │   ├── PROJE-RAPORU.md            N  raporun kaynağı
 │   ├── SUNUM-SLAYTLARI.md         N  sunumun kaynağı
 │   ├── SUNUM-SAVUNMA.md           N  gösterim, yedek vakalar ve soru kartları
-│   ├── KONUSMA-METNI.md           N  slayt sırasına göre kısa konuşma
 │   ├── KULLANICI-DENEMESI.md      N  deneme kaydı ve rapora işleme
 │   ├── RAPOR-TASLAKLARI.md        N  raporun 12 ve 13. bölümü için taslak
 │   ├── TESLIM-REHBERI.md          N  doğrulama ve yayın komutları

@@ -2,7 +2,7 @@
 
 Bu dosya sunumun tek kaynağıdır. `python scripts/build-slides.py` komutu buradan `teslim/Bayes-Vault-Sunum.pptx` dosyasını üretir. Metni burada değiştir, komutu yeniden çalıştır. Grafiklerdeki sayılar `docs/deney-sonuclari.json` dosyasından okunur.
 
-Slaytta yalnızca konuşmayı hatırlatan kısa ifadeler vardır. Söylenecek tam metin her slaytın notundadır. Sunum 1–13 arası sırayla ilerler, hiçbir slayt atlanmaz. 14, 15 ve 16 yedektir; yalnızca soru gelirse ya da gösterim çalışmazsa açılır.
+Sunum 1–13 arası sırayla ilerler. 14, 15 ve 16 yedektir; yalnızca soru gelirse ya da gösterim çalışmazsa açılır. 7. slayttaki oranlar strateji ve kasa başına 5.000 vakaya dayanır. Standart hata en çok 0,63 puan.
 
 ## 1. Bayes’s Vault
 

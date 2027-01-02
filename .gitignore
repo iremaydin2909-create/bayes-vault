@@ -21,3 +21,7 @@ id_rsa*
 id_ed25519*
 credentials*.json
 *secret*
+
+# Kişisel sunum hazırlığı
+docs/KONUSMA-METNI.md
+teslim/*-Notlu.pptx

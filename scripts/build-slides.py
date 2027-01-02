@@ -9,6 +9,7 @@ Grafikler ve tablolar PowerPoint içinde düzenlenebilir.
 """
 import json
 import re
+import sys
 from pathlib import Path
 
 from pptx import Presentation
@@ -41,7 +42,7 @@ def parse(text):
     for block in re.split(r"^## \d+\. ", text, flags=re.M)[1:]:
         title, rest = block.split("\n", 1)
         meta = dict(re.findall(r"^- (Düzen|Süre|Yerleşim): (.+)$", rest, flags=re.M))
-        content, note = rest.split("### Slaytta", 1)[1].split("### Not", 1)
+        content = rest.split("### Slaytta", 1)[1]
         columns, before, after, table, items = [], [], [], [], []
         target = before
         for paragraph in re.split(r"\n\s*\n", content.strip()):
@@ -59,8 +60,14 @@ def parse(text):
             else:
                 target.append("\n".join(lines))
         slides.append({"title": title.strip(), "layout": meta["Düzen"], "minutes": float(meta["Süre"].split()[0].replace(",", ".")),
-                       "columns": columns, "before": before, "after": after, "table": table, "items": items, "note": note.strip()})
+                       "columns": columns, "before": before, "after": after, "table": table, "items": items})
     return slides
+
+
+def read_notes(text):
+    """Yerel konuşma dosyasından slayt numarası -> not eşlemesi çıkarır."""
+    parts = re.findall(r"^## Slayt (\d+): [^\n]*\n(.*?)(?=^## |\Z)", text, flags=re.S | re.M)
+    return {int(number): body.replace("**", "").replace("  \n", "\n").strip() for number, body in parts}
 
 
 # ---------- Çizim yardımcıları ----------
@@ -356,8 +363,11 @@ def prepare():
 
 def main():
     slides = parse((DOCS / "SUNUM-SLAYTLARI.md").read_text(encoding="utf-8"))
+    with_notes = "--notlu" in sys.argv
+    notes = read_notes((DOCS / "KONUSMA-METNI.md").read_text(encoding="utf-8")) if with_notes else {}
+    target = TARGET.with_stem(TARGET.stem + "-Notlu") if with_notes else TARGET
     deck, layout = prepare()
-    for s in slides:
+    for index, s in enumerate(slides, 1):
         slide = deck.slides.add_slide(layout)
         dark = s["layout"] in DARK_LAYOUTS
         slide.background.fill.solid()
@@ -372,14 +382,15 @@ def main():
         LAYOUTS[s["layout"]](slide, s)
         if s["layout"] != "kapak":
             page_number(slide, dark)
-        slide.notes_slide.notes_text_frame.text = s["note"]
+        if notes:
+            slide.notes_slide.notes_text_frame.text = notes[index]
     deck.core_properties.title = "Bayes's Vault: Proje Sunumu"
     deck.core_properties.author = "İrem Aydın"
     deck.core_properties.language = "tr-TR"
-    TARGET.parent.mkdir(exist_ok=True)
-    deck.save(str(TARGET))
+    target.parent.mkdir(exist_ok=True)
+    deck.save(str(target))
     total = sum(s["minutes"] for s in slides)
-    print(f"{TARGET.relative_to(ROOT)} yazıldı: {len(slides)} slayt, {total:g} dk")
+    print(f"{target.relative_to(ROOT)} yazıldı: {len(slides)} slayt, {total:g} dk")
 
 
 if __name__ == "__main__":
