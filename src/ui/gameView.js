@@ -2,6 +2,7 @@
 import { h, num, percent, queryName, signalName } from "./dom.js";
 import { createDial } from "./dial.js";
 import { entropyChart } from "./charts.js";
+import { earlyCloseWarning, guidance } from "./guidance.js";
 import * as game from "../gameState.js";
 import { COST, LEVELS } from "../levels.js";
 import { likelihoods, predictive } from "../mathEngine.js";
@@ -14,6 +15,7 @@ export function mountGame(root, initial) {
   const live = h("p", { class: "visually-hidden", role: "status", "aria-live": "polite" });
   const setup = h("div", { class: "setup" });
   const meter = h("div", { class: "meter" });
+  const tip = h("p", { class: "tip" });
   const action = h("div", { class: "action" });
   const rules = h("div", { class: "rules" });
   const close = h("div", { class: "close-out" });
@@ -25,13 +27,16 @@ export function mountGame(root, initial) {
     try { localStorage.setItem("bv-intro", e.currentTarget.open ? "acik" : "kapali"); } catch { /* önemsiz */ }
   } },
     h("summary", {}, "Nasıl oynanır?"),
-    h("p", {}, "Kasa, tuşları gizli bir kurala göre kabul eder ya da reddeder. Bazen de yalan söyler. Tuş deneyerek hangi kuralın geçerli olduğunu bul."),
-    h("p", {}, "Kadrandaki her halka bir kural, dolu dilimler o kuralın kabul ettiği tuşlardır. Halka ne kadar parlaksa o kural o kadar olasıdır. Parlak halkaları ikiye bölen tuş en çok bilgiyi verir."),
-    h("p", {}, "Hazır olduğunda bir kural seç ve ne kadar emin olduğunu söyle. Fazla emin olup yanılmak puan kaybettirir."));
+    h("p", {}, "Kasa, tuşları gizli bir kurala göre kabul eder ya da reddeder. Amacın bu kuralı bulmak."),
+    h("ol", {},
+      h("li", {}, "Kadrandan bir tuş seç ve Sor'a bas. Kasa Kabul ya da Ret der."),
+      h("li", {}, h("strong", {}, "Kasa bazen yalan söyler."), " Şüphelendiğin tuşu yeniden sor."),
+      h("li", {}, "Her halka bir kuraldır, harfi sağdaki listededir. Halka parladıkça o kural daha olasıdır."),
+      h("li", {}, "Bir kural öne çıkınca onu listeden seç, ne kadar emin olduğunu ayarla ve kasayı aç. Fazla emin olup yanılmak puan kaybettirir.")));
 
   root.replaceChildren(setup, intro,
     h("div", { class: "bench" },
-      h("div", { class: "dial-side" }, meter, dial.node, action),
+      h("div", { class: "dial-side" }, meter, tip, dial.node, action),
       h("div", { class: "rule-side" }, rules, close)),
     telemetry, live);
 
@@ -116,12 +121,13 @@ export function mountGame(root, initial) {
   }
 
   function renderAction() {
+    tip.textContent = guidance(g);
     if (g.result) {
       action.replaceChildren(h("p", {}, "Vaka sonuçlandı. Aşağıdaki dökümden adımları inceleyebilirsin."));
       return;
     }
     if (g.energy === 0) {
-      action.replaceChildren(h("p", {}, "Enerji bitti. Bir kural seçip kasayı aç."));
+      action.replaceChildren(h("p", {}, "Enerji bitti. Listeden en olası bulduğun kuralı seç ve kasayı aç."));
       return;
     }
     const lines = [];
@@ -159,7 +165,7 @@ export function mountGame(root, initial) {
       if (accepts !== null && accepts > 0) row.classList.add("accepts");
       return row;
     });
-    const parts = [h("h2", {}, "Hangi kural geçerli?"), h("div", { class: "rule-list", role: "radiogroup", "aria-label": "Kurallar" }, rows)];
+    const parts = [h("h2", {}, "Hangi kural geçerli?"), !hidden() && h("p", { class: "note" }, "Yüzdesi yüksek olan kuralın halkası daha parlaktır."), h("div", { class: "rule-list", role: "radiogroup", "aria-label": "Kurallar" }, rows)];
     if (g.model.modes.length > 1) {
       const modes = game.modeBelief(g);
       parts.push(h("h3", {}, "Kasanın karakteri"), h("dl", { class: "modes" }, g.model.modes.map((m, i) =>
@@ -169,7 +175,7 @@ export function mountGame(root, initial) {
     }
     // Yazı alanlarının odağını korumak için yalnızca çubuklar canlandırılır.
     const old = [...rules.querySelectorAll(".bar i")].map((n) => n.style.getPropertyValue("--p"));
-    rules.replaceChildren(...parts);
+    rules.replaceChildren(...parts.filter(Boolean));
     const bars = [...rules.querySelectorAll(".bar i")];
     if (old.length === bars.length) {
       const target = bars.map((n) => n.style.getPropertyValue("--p"));
@@ -194,6 +200,7 @@ export function mountGame(root, initial) {
         confidence = Number(e.currentTarget.value); output.textContent = `%${confidence}`; showEffect();
       } }),
       effect,
+      h("p", { class: "early", role: "status" }, earlyCloseWarning(g, guess)),
       h("button", { type: "button", class: "primary", disabled: guess === null, onclick: open },
         guess === null ? "Önce bir kural seç" : `${g.model.hypotheses[guess].id} kuralıyla kasayı aç`));
   }
@@ -257,6 +264,7 @@ export function mountGame(root, initial) {
       h("h2", {}, "Neden bu posterior?"),
       h("p", {}, `${step.number}. adım: ${queryName(step.query)}, kasa ${signal} dedi. Bu yanıtın önceden beklenen olasılığı `, h("strong", {}, percent(ev, 1)), "."),
       h("p", { class: "formula" }, `P(${leadHyp.id} | ${signal}) = ${num(p, 4)} × ${num(l, 4)} ÷ ${num(ev, 4)} = `, h("strong", {}, num(step.posteriorH[lead], 4))),
+      h("p", {}, `Tabloyu soldan sağa oku: önsel × P(${signal} | kural) = çarpım. Her çarpım, çarpımların toplamına (${num(ev, 4)}) bölününce sonsal çıkar.`),
       h("div", { class: "scroll", tabindex: 0, role: "region", "aria-label": "Hesap tablosu" }, h("table", {},
         h("thead", {}, h("tr", {}, ["Kural", "Önsel", `P(${signal} | kural)`, "Çarpım", "Sonsal"].map((t) => h("th", { scope: "col" }, t)))),
         h("tbody", {}, g.model.hypotheses.map((hyp, i) => h("tr", { class: i === lead ? "open" : "" },

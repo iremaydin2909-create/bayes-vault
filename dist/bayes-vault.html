@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<!-- kaynak-ozeti: 173bcd53b950689543c3bdacb1ed29340c5d34f7c0dbca0fc3071e43ed09b041 -->
+<!-- kaynak-ozeti: 0253c3dc15716c9b077d7b53549a9c55462affed7d18ebdb76f2dd17ce0a7de8 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bayes's Vault</title>
@@ -114,6 +114,12 @@ input[type="range"] { width: 100%; height: 44px; margin: 0; accent-color: var(--
 @keyframes knock { 0% { stroke-width: 26; stroke-opacity: .2; } 100% { stroke-width: 5; stroke-opacity: 1; } }
 .action { display: grid; gap: .8rem; }
 .action > p { min-height: 3em; }
+.early { font-weight: 500; }
+.early:empty { display: none; }
+.tip { margin-top: .8rem; min-height: 3em; font-weight: 500; }
+.intro ol { margin: 0 0 .6rem; padding-left: 1.4rem; max-width: 68ch; }
+.intro li { margin-bottom: .3rem; }
+.rules .note { margin-top: .4rem; }
 .action > p.advice { min-height: 0; color: var(--brass); }
 
 .rule-side h3 { margin-top: 1.5rem; }
@@ -747,6 +753,40 @@ td button, th button { border-color: transparent; padding: .2rem .5rem; margin-l
     return game.result;
   }
 
+  // src/ui/guidance.js
+  var READY = 0.9;
+  var EARLY = 0.7;
+  var SURPRISE = 0.45;
+  function guidance(game) {
+    if (game.result || game.energy === 0) return "";
+    const last = game.steps.at(-1);
+    if (!last) return "Başlamak için kadrandan bir tuş seç. Birkaç parlak halkaya birden değen bir tuş iyi başlangıçtır.";
+    const belief = hypothesisBelief(game);
+    const lead = belief.indexOf(Math.max(...belief));
+    if (!game.blind && belief[lead] >= READY)
+      return `${game.model.hypotheses[lead].name} kuralı öne çıktı. Yeterli bulduysan kuralı seç, güvenini ayarla ve kasayı aç.`;
+    const { key } = last.query;
+    const sameKey = game.steps.filter((step) => step.query.key === key);
+    const contradicts = new Set(sameKey.map((step) => step.evidence)).size > 1;
+    const name = key === "cal" ? "Kalibrasyon" : `Tuş ${key}`;
+    if (contradicts) return `${name} iki farklı yanıt verdi, yani kasa bunlardan birinde yalan söylemiş olabilir. Bir kez daha sormak işi netleştirir.`;
+    if (!game.blind && last.evidenceProbability < SURPRISE)
+      return "Bu yanıt pek beklenmiyordu, yalan olabilir. Aynı tuşu yeniden sorarak sınayabilirsin.";
+    return honesty(game);
+  }
+  function earlyCloseWarning(game, guess) {
+    if (guess === null || game.result || game.blind || game.energy === 0) return "";
+    const p = hypothesisBelief(game)[guess];
+    if (p >= EARLY) return "";
+    return `Bu kuralın olasılığı şu an %${Math.round(p * 100)} ve ${game.energy} enerjin var. Kapatmadan önce birkaç soru daha sorabilirsin.`;
+  }
+  function honesty(game) {
+    const { modes } = game.model;
+    if (modes.length > 1) return "Bu kasanın ne sıklıkta yalan söylediği de gizli. Kalibrasyon, doğru yanıtı bilinen bir soruyla bunu sınar.";
+    const lies = { 1: "1'i", 3: "3'ü" }[Math.round(modes[0].epsilon * 10)];
+    return `Yanıtların çoğu doğru, yaklaşık 10 taneden ${lies} yalandır. Olasılıklar bunu hesaba katar; şüphelendiğin tuşu yeniden sorabilirsin.`;
+  }
+
   // src/ui/gameView.js
   function mountGame(root, initial) {
     let g = createGame(initial);
@@ -755,6 +795,7 @@ td button, th button { border-color: transparent; padding: .2rem .5rem; margin-l
     const live = h("p", { class: "visually-hidden", role: "status", "aria-live": "polite" });
     const setup = h("div", { class: "setup" });
     const meter = h("div", { class: "meter" });
+    const tip = h("p", { class: "tip" });
     const action = h("div", { class: "action" });
     const rules = h("div", { class: "rules" });
     const close = h("div", { class: "close-out" });
@@ -773,9 +814,15 @@ td button, th button { border-color: transparent; padding: .2rem .5rem; margin-l
         }
       } },
       h("summary", {}, "Nasıl oynanır?"),
-      h("p", {}, "Kasa, tuşları gizli bir kurala göre kabul eder ya da reddeder. Bazen de yalan söyler. Tuş deneyerek hangi kuralın geçerli olduğunu bul."),
-      h("p", {}, "Kadrandaki her halka bir kural, dolu dilimler o kuralın kabul ettiği tuşlardır. Halka ne kadar parlaksa o kural o kadar olasıdır. Parlak halkaları ikiye bölen tuş en çok bilgiyi verir."),
-      h("p", {}, "Hazır olduğunda bir kural seç ve ne kadar emin olduğunu söyle. Fazla emin olup yanılmak puan kaybettirir.")
+      h("p", {}, "Kasa, tuşları gizli bir kurala göre kabul eder ya da reddeder. Amacın bu kuralı bulmak."),
+      h(
+        "ol",
+        {},
+        h("li", {}, "Kadrandan bir tuş seç ve Sor'a bas. Kasa Kabul ya da Ret der."),
+        h("li", {}, h("strong", {}, "Kasa bazen yalan söyler."), " Şüphelendiğin tuşu yeniden sor."),
+        h("li", {}, "Her halka bir kuraldır, harfi sağdaki listededir. Halka parladıkça o kural daha olasıdır."),
+        h("li", {}, "Bir kural öne çıkınca onu listeden seç, ne kadar emin olduğunu ayarla ve kasayı aç. Fazla emin olup yanılmak puan kaybettirir.")
+      )
     );
     root.replaceChildren(
       setup,
@@ -783,7 +830,7 @@ td button, th button { border-color: transparent; padding: .2rem .5rem; margin-l
       h(
         "div",
         { class: "bench" },
-        h("div", { class: "dial-side" }, meter, dial.node, action),
+        h("div", { class: "dial-side" }, meter, tip, dial.node, action),
         h("div", { class: "rule-side" }, rules, close)
       ),
       telemetry,
@@ -882,12 +929,13 @@ td button, th button { border-color: transparent; padding: .2rem .5rem; margin-l
       );
     }
     function renderAction() {
+      tip.textContent = guidance(g);
       if (g.result) {
         action.replaceChildren(h("p", {}, "Vaka sonuçlandı. Aşağıdaki dökümden adımları inceleyebilirsin."));
         return;
       }
       if (g.energy === 0) {
-        action.replaceChildren(h("p", {}, "Enerji bitti. Bir kural seçip kasayı aç."));
+        action.replaceChildren(h("p", {}, "Enerji bitti. Listeden en olası bulduğun kuralı seç ve kasayı aç."));
         return;
       }
       const lines = [];
@@ -952,7 +1000,7 @@ td button, th button { border-color: transparent; padding: .2rem .5rem; margin-l
         if (accepts !== null && accepts > 0) row.classList.add("accepts");
         return row;
       });
-      const parts = [h("h2", {}, "Hangi kural geçerli?"), h("div", { class: "rule-list", role: "radiogroup", "aria-label": "Kurallar" }, rows)];
+      const parts = [h("h2", {}, "Hangi kural geçerli?"), !hidden() && h("p", { class: "note" }, "Yüzdesi yüksek olan kuralın halkası daha parlaktır."), h("div", { class: "rule-list", role: "radiogroup", "aria-label": "Kurallar" }, rows)];
       if (g.model.modes.length > 1) {
         const modes = modeBelief(g);
         parts.push(h("h3", {}, "Kasanın karakteri"), h("dl", { class: "modes" }, g.model.modes.map((m, i) => h(
@@ -963,7 +1011,7 @@ td button, th button { border-color: transparent; padding: .2rem .5rem; margin-l
         ))));
       }
       const old = [...rules.querySelectorAll(".bar i")].map((n) => n.style.getPropertyValue("--p"));
-      rules.replaceChildren(...parts);
+      rules.replaceChildren(...parts.filter(Boolean));
       const bars = [...rules.querySelectorAll(".bar i")];
       if (old.length === bars.length) {
         const target = bars.map((n) => n.style.getPropertyValue("--p"));
@@ -989,6 +1037,7 @@ td button, th button { border-color: transparent; padding: .2rem .5rem; margin-l
           showEffect();
         } }),
         effect,
+        h("p", { class: "early", role: "status" }, earlyCloseWarning(g, guess)),
         h(
           "button",
           { type: "button", class: "primary", disabled: guess === null, onclick: open },
@@ -1076,6 +1125,7 @@ td button, th button { border-color: transparent; padding: .2rem .5rem; margin-l
         h("h2", {}, "Neden bu posterior?"),
         h("p", {}, `${step.number}. adım: ${queryName(step.query)}, kasa ${signal} dedi. Bu yanıtın önceden beklenen olasılığı `, h("strong", {}, percent(ev, 1)), "."),
         h("p", { class: "formula" }, `P(${leadHyp.id} | ${signal}) = ${num(p, 4)} × ${num(l, 4)} ÷ ${num(ev, 4)} = `, h("strong", {}, num(step.posteriorH[lead], 4))),
+        h("p", {}, `Tabloyu soldan sağa oku: önsel × P(${signal} | kural) = çarpım. Her çarpım, çarpımların toplamına (${num(ev, 4)}) bölününce sonsal çıkar.`),
         h("div", { class: "scroll", tabindex: 0, role: "region", "aria-label": "Hesap tablosu" }, h(
           "table",
           {},

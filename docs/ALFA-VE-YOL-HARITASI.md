@@ -27,8 +27,8 @@ Depodaki kod nihai kapsamı içerir. Alfa tesliminde aynı sürüm gösterilebil
 ## 8–11 Ocak arası
 
 - [ ] Alfa geri bildirimi işlendi
-- [ ] `docs/KULLANICI-DENEMESI.md` ile en az 5 kişilik deneme yapıldı, sonuçlar `docs/PROJE-RAPORU.md` 6. bölüme yazıldı
-- [ ] Rapordaki üç `[DOLDURULACAK]` alanı `docs/RAPOR-TASLAKLARI.md` yardımıyla dolduruldu, README'deki `[EKLE]` alanları yazıldı
+- [x] `docs/KULLANICI-DENEMESI.md` ile en az 5 kişilik deneme yapıldı, sonuçlar `docs/PROJE-RAPORU.md` 6. bölüme yazıldı
+- [x] Rapordaki üç `[DOLDURULACAK]` alanı `docs/RAPOR-TASLAKLARI.md` yardımıyla dolduruldu, README'deki `[EKLE]` alanları yazıldı
 - [ ] `src/` değiştiyse `npm run build` çalıştırıldı
 - [ ] `python scripts/build-report.py` ve `python scripts/build-slides.py` yeniden çalıştırıldı
 - [ ] `npm test` sıfır hata veriyor, son hali GitHub'a yüklendi

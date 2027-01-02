@@ -98,6 +98,20 @@ Ortalamada evet: Temel kasada güven %92,5, doğruluk %92,5; Gürültülü'de %8
 
 Canlı değişiklik istenirse: `levels.js` içinde Temel kasanın `epsilon` değerini 0,1'den 0,5'e çek, `npm start` ile aç. Hangi tuşu sorarsan sor beklenen bit 0 çıkar ve olasılıklar değişmez. Sonra değişikliği geri al; geri almazsan elle çözülmüş örnek testleri hata verir.
 
+### Kullanıcı denemesi
+
+**Kullanıcılarla denediniz mi?**
+Evet, 2 Ocak 2027'de beş kişiyle. İkisi kasayı açtı, ikisi yanlış kuralla kapattı, biri bıraktı. Hesabı iki kişi doğru buldu.
+
+**Ne değiştirdiniz?**
+Yalanın sıklığını söyleyen bir hatırlatma ve zayıf kuralla kapatmadan önce bir uyarı ekledim. "Nasıl oynanır?" metnini dört adıma indirdim, hesap tablosuna okuma açıklaması koydum.
+
+**Düzeltmeler işe yaradı mı?**
+Henüz bilmiyorum. Beş kişi de ilk sürümü denedi; yeni sürümü aynı vakayla yeniden denemek sıradaki adım.
+
+**Beş kişi yeterli mi?**
+Arayüz sorunlarını bulmaya yetti, oran bildirmeye yetmez. Kişiler farklı vakalar da oynadı, bu yüzden süreleri karşılaştırmıyorum.
+
 ### Diğer sorular
 
 **Matematiksel model neden göstermelik değil?**

@@ -177,10 +177,32 @@ Arayüzün merkezinde, modeli doğrudan gösteren bir kasa kadranı var. Her hal
 | Önce seç, sonra sor | Enerji harcanmadan hangi kuralların tuşu kabul ettiği görülür |
 | "Neden bu posterior?" dökümü | Önsel, olabilirlik, çarpım ve sonsal her kural için ayrı satırdadır |
 | Kör mod | Olasılıkları gizler; öğrenci hesabı ve güveni kendi kurar |
+| Duruma göre değişen hatırlatma | Yalanın sıklığını, çelişen yanıtları ve erken kapatmayı o anda bildirir |
 
 **Erişilebilirlik.** Kadran ok tuşları ve Enter ile kullanılır, sinyaller ekran okuyucuya bildirilir, azaltılmış hareket tercihi dikkate alınır. Yerleşim 320, 390 ve 768 piksel genişlikte yatay taşma olmadan denendi. Bağımsız bir erişilebilirlik denetimi yapılmadı.
 
-**Kullanıcı denemesi.** [DOLDURULACAK]
+### 6.1 Kullanıcı denemesi
+
+Oyunun ilk sürümü 2 Ocak 2027'de beş kişiyle denendi. Üç kişi bilgisayar, iki kişi telefon kullandı; üçü olasılık dersi almıştı. Kişiler adsız kaydedildi.
+
+| Kişi | Kasa, vaka | Kasayı açma | Süre | Halka parlaklığı | Sonsal hesabı |
+|:-----|:------------------|:------------------|------:|:---------------|:-----------------|
+| K1 | Temel, 59 | Bıraktı | 12 dk | Doğru | Kuramadı |
+| K2 | Temel, 11 | Yanlış kural | 4 dk | Soruyu anlamadı | Kurdu, sonuç yanlış |
+| K3 | Temel, 11 | Açtı | 2 dk | Doğru | Doğru |
+| K4 | Gürültülü, 2221 | Yanlış kural | 6 dk | Kısmen | Kurdu, sonuç yanlış |
+| K5 | Aldatıcı, 9902 | Açtı | 12 dk | Kısmen | Doğru |
+
+Beş kişinin ikisi kasayı açtı, ikisi yanlış kuralla kapattı, biri bıraktı. En sık görülen sorun, yanıtların yanlış olabileceğinin oyun sırasında akılda kalmamasıydı. K1'de tersi görüldü: vaka 59'da kasa hiç yalan söylemediği halde yanıtlara güvenemedi. Oyuncular oyun ilerledikçe aldatmacayı eğlenceli buldu; K5 Aldatıcı kasanın daha zor olmasını istedi.
+
+Bulgular üzerine dört değişiklik yapıldı:
+
+- Kadranın üstüne yalanın sıklığını söyleyen ve çelişen yanıtları bildiren bir hatırlatma eklendi.
+- Seçilen kuralın olasılığı %70'in altındaysa ve enerji varsa kapatmadan önce uyarı gösterildi.
+- "Nasıl oynanır?" metni dört adıma indirildi.
+- Hesap tablosunun nasıl okunacağı tablonun üstüne yazıldı.
+
+Sonuçlar arayüz sorunlarını bulmak için kullanıldı, genellenemez. Örneklem küçüktür ve kişiler farklı vakalar oynamıştır; vaka 2221'de en yüksek EIG stratejisi de doğru kurala ulaşamaz. Değişikliklerden sonra yeni bir deneme yapılmadığı için etkileri henüz bilinmemektedir.
 
 ## 7. Doğrulama
 
@@ -278,6 +300,7 @@ Evet, ücretsiz oyun ve ücretli sınıf aracı modeliyle dönüşebilir. Aşağ
 | Ters kasa, tersi olan bir kuraldan ayırt edilemeyebilirdi | Birbirini tamamlayan kurallar listeye alınmadı, koşul teste bağlandı |
 | Modüllü sürüm çift tıklamayla açılmıyordu | Bütün dosyaları içeren tek HTML üretildi |
 | Tek dosya betiği, adında boşluk ya da Türkçe harf olan klasörde çöküyordu | Dosya yolu dönüşümü düzeltildi |
+| Denemede iki kişi kasayı yanlış kuralla kapattı | Yalan hatırlatması ve erken kapatma uyarısı eklendi |
 
 ## 10. Sınırlılıklar
 
@@ -286,21 +309,23 @@ Evet, ücretsiz oyun ve ücretli sınıf aracı modeliyle dönüşebilir. Aşağ
 - En yüksek EIG tek adım için en iyi seçimdir; bütün oyun için en iyi plan olduğu kanıtlanmamıştır.
 - Aldatıcı kasa oyuncuya göre strateji değiştirmez; karakteri baştan belirlenir.
 - Kalibrasyon yalnızca ortalama düzeyde denetlendi, güven aralıklarına göre ayrıştırılmadı.
+- Kullanıcı denemesi beş kişiyle sınırlıdır ve düzeltilmiş sürüm yeniden denenmemiştir.
 - Öğrenmeye etkisi henüz ölçülmemiştir.
 
 ## 11. Gelecek geliştirmeler
 
-1. Kullanıcı denemesinin bulgularına göre arayüz düzeltmeleri
+1. Düzeltilmiş sürümün aynı vakayla yeniden denenmesi
 2. Öğretmen ekranı ve sınıf düzeyinde güven–doğruluk grafiği
 3. Kullanıcının kendi kural setini tanımlaması
 4. Gürültü düzeyini de veriden tahmin eden model
 5. Birden çok adım ileri bakan sorgu planlayıcı
+6. Aldatıcı kasadan daha zor bir seviye
 
 ## 12. Yapay zekâ kullanımı
 
 Kodun, matematiksel metnin, arayüzün ve bu raporun hazırlanmasında yapay zekâ aracından yararlanıldı. Motorun sonuçları elle çözülmüş örnekler, otomatik testler ve simülasyonla karşılaştırıldı.
 
-**İrem Aydın'ın kontrol ettiği ve değiştirdiği bölümler.** Örnekleri kâğıtta çözdüm. Testleri kendi bilgisayarımda çalıştırdım. Bayes güncellemesini ve EIG hesabını yapan kodu okuyup rapordaki formüllerle eşleştirdim. Rapor ve sunum metnini okuyup düzelttim.
+**İrem Aydın'ın kontrol ettiği ve değiştirdiği bölümler.** Örnekleri kâğıtta çözdüm. Testleri kendi bilgisayarımda çalıştırdım. Bayes güncellemesini ve EIG hesabını yapan kodu okuyup rapordaki formüllerle eşleştirdim. Beş kişilik kullanıcı denemesini ben yürüttüm ve sonuçlarını kaydettim.
 
 ## 13. Erişim
 

@@ -169,7 +169,7 @@ Doğru açılan kasa oranı, strateji ve kasa başına 5.000 vaka. Standart hata
 
 - Düzen: tablo
 - Süre: 1 dk
-- Yerleşim: Karar ve gerekçe tablosu.
+- Yerleşim: Karar ve gerekçe tablosu, altında kullanıcı denemesi.
 
 ### Slaytta
 
@@ -179,7 +179,9 @@ Doğru açılan kasa oranı, strateji ve kasa başına 5.000 vaka. Standart hata
 | Tek pirinç aksan, koyu petrol zemin | Aksan yalnızca olasılık ve eylem için kullanılır |
 | Önce seç, sonra sor | Enerji harcanmadan kuralların tahmini görünür |
 | Kör mod | Olasılıkları gizler, hesabı öğrenciye bırakır |
-| Klavye, ekran okuyucu, azaltılmış hareket | Fare kullanmadan da oynanabilir |
+| Duruma göre değişen hatırlatma | Yalanın sıklığını ve erken kapatmayı o anda bildirir |
+
+Beş kişilik denemede ikisi kasayı açtı, ikisi yanlış kuralla kapattı, biri bıraktı. Hatırlatma ve erken kapatma uyarısı bunun üzerine eklendi.
 
 ## 12. Matematik arayüzden bağımsız çalışır
 
@@ -208,7 +210,7 @@ Vanilla JavaScript ve SVG, çalışma anında dış kütüphane yok. Her yüklem
 ### Slaytta
 
 #### Hassas okuma
-İlk formül ε = 0,5’te süreksizdi. Yerine üç okumanın çoğunluğu geldi: 3ε² − 2ε³
+İlk formül ε = 0,5’te süreksizdi. Yerine üç okumanın çoğunluğu geldi: 3ε² − 2ε³
 
 #### Güven puanı
 Brier kaybı, zayıf kuralı sıfır güvenle seçmeyi ödüllendirir. 2co − c² bunu önler.
@@ -261,7 +263,7 @@ Kaynaklar: NME (2022); Sotala, Helsinki Üniversitesi yüksek lisans tezi (2015)
 
 Bayes’s Vault bu soruya her hamlede sayıyla yanıt verir, hesabını da gösterir.
 
-Sıradaki adımlar: kullanıcı denemeleri, öğretmen ekranı, kendi kural setini tanımlama
+Sıradaki adımlar: düzeltilmiş sürümün yeni denemesi, öğretmen ekranı, kendi kural setini tanımlama
 
 ## 17. Olası sorular: epsilon ve EIG
 

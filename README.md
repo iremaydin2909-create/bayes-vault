@@ -114,6 +114,7 @@ bayes-vault/
 │       ├── dom.js                 A
 │       ├── dial.js                A  SVG kadran
 │       ├── gameView.js            A
+│       ├── guidance.js            N  oyun içi hatırlatma ve uyarılar
 │       ├── charts.js              N  entropi ve kapasite grafikleri
 │       ├── proofView.js           N  Doğrulama sayfası
 │       └── modelView.js           N  Model sayfası
