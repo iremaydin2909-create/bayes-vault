@@ -55,7 +55,7 @@ Ana vaka takılırsa ya da bir izleyici "başka bir örnek göster" derse bunlar
 | Yanlış tuşa bastın | Vaka numarasını yeniden yazıp "Vakayı aç"a bas; vaka baştan aynı başlar |
 | Yanıt tablodakinden farklı | Tuş sırası ya da okuma türü farklıdır; vakayı yeniden aç |
 | Kör mod açık kalmış | Onay kutusunu kaldır; vaka aynı numarayla baştan açılır |
-| Bilgisayar çalışmıyor | 3 ve 7. slaytlardaki ekranlarla anlat |
+| Bilgisayar çalışmıyor | 3 ve 15. slaytlardaki ekranlarla anlat |
 
 ### 4. Doğrulama sayfası
 

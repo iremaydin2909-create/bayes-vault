@@ -15,7 +15,7 @@ from pptx import Presentation
 from pptx.chart.data import CategoryChartData
 from pptx.dml.color import RGBColor
 from pptx.enum.chart import XL_CHART_TYPE, XL_LABEL_POSITION, XL_LEGEND_POSITION
-from pptx.enum.shapes import MSO_SHAPE
+from pptx.enum.shapes import MSO_CONNECTOR, MSO_SHAPE
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 from pptx.opc.constants import RELATIONSHIP_TYPE as RT
 from pptx.oxml.ns import qn
@@ -31,7 +31,7 @@ BONE, WHITE = RGBColor(0xEE, 0xF0, 0xE2), RGBColor(0xFF, 0xFF, 0xFF)
 MIST, SLATE = RGBColor(0xA9, 0xBD, 0xB9), RGBColor(0x40, 0x56, 0x5A)
 BRASS, OCHRE = RGBColor(0xF5, 0xB9, 0x3F), RGBColor(0x83, 0x54, 0x00)
 SEAM, PALE = RGBColor(0xC9, 0xD2, 0xC8), RGBColor(0xEC, 0xF1, 0xEF)
-DARK_LAYOUTS = {"kapak", "gorsel", "sayilar", "kapanis"}
+DARK_LAYOUTS = {"kapak", "gorsel", "sayilar", "kapanis", "gosterim", "deneme"}
 LEFT, WIDTH = 0.75, 11.83
 
 
@@ -77,18 +77,6 @@ def text(slide, content, x, y, w, h, size=20, color=PETROL, bold=False, align=No
         if align is not None:
             paragraph.alignment = align
     return box
-
-
-def numbered(slide, items, x, y, w, h, size, color, bullet):
-    box = text(slide, items, x, y, w, h, size, color)
-    for paragraph in box.text_frame.paragraphs:
-        paragraph.space_after = Pt(12)
-        properties = paragraph._p.get_or_add_pPr()
-        properties.set("marL", "342900")
-        properties.set("indent", "-342900")
-        node = properties.makeelement(qn("a:buAutoNum" if bullet == "num" else "a:buChar"),
-                                      {"type": "arabicPeriod"} if bullet == "num" else {"char": "•"})
-        properties.append(node)
 
 
 def panel(slide, x, y, w, h, color):
@@ -146,49 +134,105 @@ def kapak(slide, s):
     picture(slide, "kadran.png", 6.35, 0.6, 6.3, "Kasa kadranı: 24'ün bölenleri halkası parlıyor, belirsizlik 0,63 bit.")
 
 
-def kolon(slide, s):
-    y = 1.75
-    if s["before"]:
-        text(slide, s["before"][0], LEFT, y, 10.8, 1.0, 22, SLATE)
-        y = 3.15
-    count, gap = len(s["columns"]), 0.3
-    w = (WIDTH - gap * (count - 1)) / count
+def ipuclari(slide, items, y, color=PETROL, size=24):
+    """Konuşmayı hatırlatan kısa ifadeler, eşit genişlikte sütunlarda."""
+    gap = 0.4
+    w = (WIDTH - gap * (len(items) - 1)) / len(items)
+    for i, item in enumerate(items):
+        text(slide, item, LEFT + i * (w + gap), y, w, 0.95, size, color, True)
+
+
+def ikili(slide, s):
+    w, tall = (WIDTH - 0.3) / 2, 2.75
     for i, (head, body) in enumerate(s["columns"]):
-        x = LEFT + i * (w + gap)
-        panel(slide, x, y, w, 3.4, PALE)
-        text(slide, head, x + 0.28, y + 0.28, w - 0.5, 0.5, 26, PETROL, True)
-        text(slide, " ".join(body), x + 0.28, y + 0.98, w - 0.5, 2.2, 21 if count < 4 else 19, PETROL)
+        x = LEFT + i * (w + 0.3)
+        panel(slide, x, 1.75, w, tall, PETROL if i else PALE)
+        color = BONE if i else PETROL
+        if body:
+            text(slide, head, x + 0.4, 2.1, w - 0.8, 0.7, 32, color, True)
+            text(slide, " ".join(body), x + 0.4, 3.05, w - 0.8, 1.2, 26, BRASS if i else OCHRE, True)
+        else:
+            text(slide, head, x + 0.4, 1.75, w - 0.8, tall, 38, color, True, anchor=MSO_ANCHOR.MIDDLE)
+    ipuclari(slide, s["items"], 5.1)
+    if s["after"]:
+        text(slide, s["after"][0], LEFT, 6.75, 11.0, 0.35, 13, SLATE)
+
+
+def denklem(slide, s):
+    w, sign = 3.41, 0.8
+    for i, (head, body) in enumerate(s["columns"]):
+        x = LEFT + i * (w + sign)
+        last = i == 2
+        panel(slide, x, 1.85, w, 2.5, PETROL if last else PALE)
+        text(slide, head, x + 0.2, 2.25, w - 0.4, 0.6, 28, BONE if last else PETROL, True, PP_ALIGN.CENTER)
+        text(slide, " ".join(body), x + 0.2, 3.25, w - 0.4, 0.6, 24, BRASS if last else OCHRE, True, PP_ALIGN.CENTER)
+        if not last:
+            text(slide, "−" if i == 0 else "=", x + w, 2.55, sign, 1.0, 48, PETROL, True, PP_ALIGN.CENTER)
+    ipuclari(slide, s["items"], 5.1, size=28)
+
+
+def gosterim(slide, s):
+    for r, row in enumerate(s["table"]):
+        y = 1.75 + r * 1.95
+        text(slide, row[0], LEFT, y, WIDTH, 0.5, 26, BONE, True)
+        x = LEFT
+        for key in row[1:]:
+            w = 2.1 if len(key) > 2 else 1.1
+            panel(slide, x, y + 0.65, w, 0.85, DEEP)
+            text(slide, key, x, y + 0.65, w, 0.85, 22 if len(key) > 2 else 30, BRASS, True, PP_ALIGN.CENTER, MSO_ANCHOR.MIDDLE)
+            x += w + 0.15
+    text(slide, s["after"][0], LEFT, 5.75, WIDTH, 0.6, 26, BONE, True)
+
+
+def deneme(slide, s):
+    picture(slide, "kadran.png", LEFT, 1.75, 5.0, "Kasa kadranı: 24'ün bölenleri halkası parlıyor, belirsizlik 0,63 bit.")
+    text(slide, "Beş kişilik deneme", 6.5, 1.75, 6.0, 0.5, 24, MIST, True)
+    for i, (value, label) in enumerate(s["columns"]):
+        text(slide, value, 6.5 + i * 2.1, 2.25, 1.9, 1.1, 66, BRASS, True)
+        text(slide, " ".join(label), 6.5 + i * 2.1, 3.4, 2.0, 0.5, 22, BONE)
+    for i, item in enumerate(s["items"]):
+        text(slide, item, 6.5, 4.5 + i * 0.68, 6.1, 0.5, 23, BONE, True)
+
+
+def motor(slide, s):
+    (head, body), *uses = s["columns"]
+    panel(slide, LEFT, 2.15, 4.6, 2.1, PETROL)
+    text(slide, head, LEFT + 0.3, 2.5, 4.0, 0.6, 32, BONE, True)
+    text(slide, " ".join(body), LEFT + 0.3, 3.3, 4.0, 0.6, 22, BRASS, True)
+    for i, (name, _) in enumerate(uses):
+        y = 1.75 + i * 1.05
+        line = slide.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, Inches(LEFT + 4.6), Inches(3.2), Inches(8.0), Inches(y + 0.4))
+        line.line.color.rgb, line.line.width = SLATE, Pt(2)
+        line._element.remove(line._element.find(qn("p:style")))
+        panel(slide, 8.0, y, 4.58, 0.8, PALE)
+        text(slide, name, 8.3, y, 4.0, 0.8, 28, PETROL, True, anchor=MSO_ANCHOR.MIDDLE)
+    ipuclari(slide, s["items"], 5.3, size=22)
 
 
 def gorsel(slide, s):
     title = slide.shapes.title
     title.left, title.top, title.width, title.height = Inches(LEFT), Inches(0.55), Inches(4.3), Inches(1.5)
-    numbered(slide, s["items"], LEFT, 2.6, 4.0, 4.0, 20, BONE, "num")
-    picture(slide, "tahta.png", 5.35, 0.55, 6.35, "Oyun ekranı: solda kadran, sağda kuralların olasılıkları ve güven kaydırıcısı.")
+    for i, item in enumerate(s["items"]):
+        text(slide, item, LEFT, 2.6 + i * 0.95, 4.4, 0.6, 26, BONE, True)
+    picture(slide, "tahta.png", 5.55, 0.55, 6.35, "Oyun ekranı: solda kadran, sağda kuralların olasılıkları ve güven kaydırıcısı.")
 
 
 def formul(slide, s):
     for i, (head, body) in enumerate(s["columns"]):
         y = 1.65 + i * 1.95
         panel(slide, LEFT, y, WIDTH, 1.75, PALE)
-        text(slide, head, LEFT + 0.3, y + 0.25, 3.0, 1.2, 24, PETROL, True)
-        text(slide, body[0].lstrip("= "), LEFT + 3.5, y + 0.22, 8.1, 0.55, 25, OCHRE, True)
-        text(slide, " ".join(body[1:]), LEFT + 3.5, y + 0.95, 8.1, 0.7, 18, PETROL)
-    text(slide, s["after"][0], LEFT, 5.75, 11.2, 0.9, 21, PETROL)
+        text(slide, head, LEFT + 0.3, y + 0.25, 3.0, 1.2, 26, PETROL, True)
+        text(slide, body[0].lstrip("= "), LEFT + 3.5, y + 0.22, 8.1, 0.6, 28, OCHRE, True)
+        text(slide, " ".join(body[1:]), LEFT + 3.5, y + 0.98, 8.1, 0.6, 22, PETROL)
+    ipuclari(slide, s["items"], 5.85)
 
 
 def tablo(slide, s):
     columns = len(s["table"][0])
-    sizes = {2: [4.6, 7.2], 3: [2.7, 5.2, 4.6], 5: [4.4, 1.3, 2.4, 1.7, 1.7]}[columns]
-    if s["title"].startswith("Oyun"):
-        sizes = [2.7, 6.2, 2.9]
-    height = 0.72 if len(s["table"]) <= 4 else 0.62
-    table(slide, s["table"], 1.75, sizes, 18, height)
-    source = s["after"] and s["after"][0].startswith("Kaynaklar")
-    if source:
-        text(slide, s["after"][0], LEFT, 6.75, WIDTH, 0.35, 12, SLATE)
-    elif s["after"]:
-        text(slide, s["after"][0], LEFT, 1.75 + height * len(s["table"]) + 0.4, 11.2, 1.0, 20, PETROL)
+    sizes = {3: [3.5, 5.0, 3.3], 5: [4.4, 1.3, 2.4, 1.7, 1.7]}[columns]
+    height = 0.85
+    table(slide, s["table"], 1.75, sizes, 24 if columns == 3 else 20, height)
+    text(slide, s["after"][0], LEFT, 1.75 + height * len(s["table"]) + 0.45, 11.2, 0.7, 26, PETROL, True)
 
 
 def sayilar(slide, s):
@@ -203,9 +247,8 @@ def sayilar(slide, s):
         text(slide, answer, x, 2.36, w, 0.45, 22, BONE, True, PP_ALIGN.CENTER)
         x += w + 0.12
     for i, (value, label) in enumerate(s["columns"]):
-        text(slide, value, LEFT + i * 4.0, 3.55, 3.8, 1.1, 66, BRASS, True)
-        text(slide, " ".join(label), LEFT + i * 4.0, 4.75, 3.6, 0.8, 19, BONE)
-    text(slide, s["after"][0], LEFT + 8.2, 3.75, 3.6, 2.0, 23, BONE)
+        text(slide, value, LEFT + i * 5.0, 3.6, 4.6, 1.3, 80, BRASS, True)
+        text(slide, " ".join(label), LEFT + i * 5.0, 5.1, 4.6, 0.6, 26, BONE)
 
 
 def cubuk(slide, s):
@@ -237,7 +280,7 @@ def cubuk(slide, s):
     chart.value_axis.visible, chart.value_axis.has_major_gridlines = False, False
     chart.value_axis.minimum_scale, chart.value_axis.maximum_scale = 0, 100
     style_axis(chart.category_axis, 18)
-    text(slide, s["before"][0], LEFT, 6.1, WIDTH, 0.8, 16, SLATE)
+    text(slide, s["before"][0], LEFT, 6.15, 10.6, 0.5, 22, PETROL, True)
 
 
 def cizgi(slide, s):
@@ -267,28 +310,29 @@ def cizgi(slide, s):
     run.text = "Gerçek çevirme olasılığı ε (model 0,28 varsayar)"
     run.font.size, run.font.bold, run.font.color.rgb = Pt(14), False, SLATE
     for i, item in enumerate(s["items"]):
-        panel(slide, 8.85, 1.75 + i * 1.6, 3.73, 1.4, PALE)
-        text(slide, item, 9.08, 1.75 + i * 1.6, 3.3, 1.4, 18, PETROL, anchor=MSO_ANCHOR.MIDDLE)
+        panel(slide, 8.85, 1.9 + i * 2.2, 3.73, 1.95, PALE)
+        text(slide, item, 9.1, 1.9 + i * 2.2, 3.25, 1.95, 26, PETROL, True, anchor=MSO_ANCHOR.MIDDLE)
 
 
 def kapanis(slide, s):
     title = slide.shapes.title
-    title.left, title.top, title.width, title.height = Inches(LEFT), Inches(1.9), Inches(WIDTH), Inches(1.1)
-    slide.shapes.title.text_frame.paragraphs[0].runs[0].font.size = Pt(52)
-    text(slide, s["before"][0], LEFT, 3.3, 10.2, 1.0, 26, BONE)
-    text(slide, s["before"][1], LEFT, 5.9, 11.0, 0.5, 18, MIST)
+    title.left, title.top, title.width, title.height = Inches(LEFT), Inches(2.1), Inches(WIDTH), Inches(1.1)
+    title.text_frame.paragraphs[0].runs[0].font.size = Pt(50)
+    text(slide, s["before"][0], LEFT, 3.5, 11.0, 0.8, 30, BRASS, True)
+    text(slide, s["before"][1], LEFT, 5.7, 11.0, 0.6, 26, BONE)
 
 
-def soru(slide, s):
-    w, h = (WIDTH - 0.3) / 2, 2.35
-    for i, (question, answer) in enumerate(s["columns"]):
-        x, y = LEFT + (i % 2) * (w + 0.3), 1.65 + (i // 2) * (h + 0.25)
-        panel(slide, x, y, w, h, PALE)
-        text(slide, question, x + 0.28, y + 0.25, w - 0.5, 0.5, 23, PETROL, True)
-        text(slide, " ".join(answer), x + 0.28, y + 0.9, w - 0.5, 1.3, 18, PETROL)
+LAYOUTS = {f.__name__: f for f in (kapak, ikili, gorsel, formul, denklem, gosterim, cubuk, deneme, motor, tablo, kapanis, sayilar, cizgi)}
 
 
-LAYOUTS = {f.__name__: f for f in (kapak, kolon, gorsel, formul, tablo, sayilar, cubuk, cizgi, kapanis, soru)}
+def page_number(slide, dark):
+    """Sağ alttaki slayt numarası; PowerPoint alanı olduğu için sıra değişince güncellenir."""
+    box = text(slide, "", 11.58, 6.75, 1.0, 0.35, 14, MIST if dark else SLATE, align=PP_ALIGN.RIGHT)
+    run = box.text_frame.paragraphs[0]._p.find(qn("a:r"))
+    run.tag = qn("a:fld")
+    run.set("id", "{B6F15528-21DE-4FAA-801E-634DDDAF4B2B}")
+    run.set("type", "slidenum")
+    run.find(qn("a:t")).text = str(len(slide.part.package.presentation_part.presentation.slides))
 
 
 def prepare():
@@ -326,6 +370,8 @@ def main():
         run.font.size, run.font.bold, run.font.color.rgb = Pt(35), True, BONE if dark else PETROL
         frame.paragraphs[0].alignment = PP_ALIGN.LEFT
         LAYOUTS[s["layout"]](slide, s)
+        if s["layout"] != "kapak":
+            page_number(slide, dark)
         slide.notes_slide.notes_text_frame.text = s["note"]
     deck.core_properties.title = "Bayes's Vault: Proje Sunumu"
     deck.core_properties.author = "İrem Aydın"
@@ -333,8 +379,7 @@ def main():
     TARGET.parent.mkdir(exist_ok=True)
     deck.save(str(TARGET))
     total = sum(s["minutes"] for s in slides)
-    short = total - sum(slides[i - 1]["minutes"] for i in (5, 7, 10))
-    print(f"{TARGET.relative_to(ROOT)} yazıldı: {len(slides)} slayt, tam {total:g} dk, kısa rota {short:g} dk")
+    print(f"{TARGET.relative_to(ROOT)} yazıldı: {len(slides)} slayt, {total:g} dk")
 
 
 if __name__ == "__main__":

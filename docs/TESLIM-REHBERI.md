@@ -55,7 +55,7 @@ macOS'ta `python` yerine `python3` yazman gerekebilir. Çalıştırmadan önce W
 - [ ] Çıktıda `UYARI: raporda [DOLDURULACAK]` satırı yok
 - [ ] PDF'te 4. bölümün formülleri görünüyor
 - [ ] Word dosyasında formüller görünüyor
-- [ ] PowerPoint 18 slayt, grafikler ve konuşmacı notları yerinde
+- [ ] PowerPoint 16 slayt, grafikler ve konuşmacı notları yerinde
 
 ## 4. Gizli bilgi kontrolü
 
