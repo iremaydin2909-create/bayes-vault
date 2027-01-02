@@ -128,7 +128,7 @@ Toplam puan 60·S, 30·(ortalama $\eta$) ve doğru yanıtta 10·(kalan enerji or
 
 EIG = 1 − 0,4690 = 0,5310 bittir.
 
-**Örnek 2, çelişen sinyaller.** Aynı tuş ikinci kez denenir ve Ret gelir. Ağırlıklar 0,3·0,1 = 0,03 ve 0,0333·0,9 = 0,03 ile eşitlenir. P(Ret) = 6·0,03 = 0,18 olur, her kural 1/6'ya döner, entropi yeniden log₂ 6 = 2,5850 bittir.
+**Örnek 2, çelişen sinyaller.** Aynı tuş ikinci kez denenir ve Ret gelir. Ağırlıklar 0,3 × 0,1 = 0,03 ve 0,0333 × 0,9 = 0,03 ile eşitlenir. P(Ret) = 6 × 0,03 = 0,18 olur, her kural 1/6'ya döner, entropi yeniden log₂ 6 = 2,5850 bittir.
 
 **Örnek 3, kasanın karakteri.** Dürüst, parazitli ve ters karakterlerin önselleri 0,5, 0,25 ve 0,25; $\varepsilon$ değerleri 0,1, 0,3 ve 0,9'dur. Doğru yanıtı Kabul olan kalibrasyon sorusuna Kabul gelirse P(Kabul) = 0,45 + 0,175 + 0,025 = 0,65 olur. Sonsal olasılıklar 0,6923, 0,2692 ve 0,0385'tir.
 
@@ -294,7 +294,7 @@ Evet, ücretsiz oyun ve ücretli sınıf aracı modeliyle dönüşebilir. Aşağ
 
 | Sorun | Çözüm |
 |:------------------------------------|:------------------------------------|
-| Hassas okumanın ilk formülü hatayı yarıya indiriyordu; 0,5'te süreksizdi ve fiziksel karşılığı yoktu | Üç okumanın çoğunluğu kullanıldı |
+| Hassas okumanın ilk formülü hatayı yarıya indiriyordu; 0,5'te süreksizdi ve fiziksel karşılığı yoktu | Üç okumanın çoğunluğu kullanıldı: ε′ = 3ε² − 2ε³ |
 | Yalnız Brier kaybı, olasılığı düşük bir kuralı sıfır güvenle seçmeyi ödüllendirir | Doğru yanıta 1 puan eklenerek S = 2co − c² elde edildi |
 | Simülasyon, Gürültülü kasanın Aldatıcı'dan zor olduğunu gösterdi | Gürültü ve enerji yeniden ayarlandı; doğruluk sırası %92,5, %85,5 ve %83,6 oldu |
 | Ters kasa, tersi olan bir kuraldan ayırt edilemeyebilirdi | Birbirini tamamlayan kurallar listeye alınmadı, koşul teste bağlandı |
@@ -329,8 +329,8 @@ Kodun, matematiksel metnin, arayüzün ve bu raporun hazırlanmasında yapay zek
 
 ## 13. Erişim
 
-- **GitHub deposu:** [github.com/iremaydin2909-create/bayes-vault](https://github.com/iremaydin2909-create/bayes-vault)
-- **Canlı uygulama:** [iremaydin2909-create.github.io/bayes-vault](https://iremaydin2909-create.github.io/bayes-vault/)
+- **GitHub deposu:** [https://github.com/iremaydin2909-create/bayes-vault](https://github.com/iremaydin2909-create/bayes-vault)
+- **Canlı uygulama:** [https://iremaydin2909-create.github.io/bayes-vault/](https://iremaydin2909-create.github.io/bayes-vault/)
 - **Örnek vaka:** [Aldatıcı kasa, vaka 22](https://iremaydin2909-create.github.io/bayes-vault/?kasa=aldatici&vaka=22)
 - **İnternetsiz sürüm:** depodaki `dist/bayes-vault.html`
 

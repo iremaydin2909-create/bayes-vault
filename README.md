@@ -9,8 +9,8 @@ SSD 1214 Matematiksel Düşünme ile Dijital Modelleme, 2026–2027 Güz, Öğr.
 
 | Bağlantı | Adres |
 |---|---|
-| Canlı uygulama | [iremaydin2909-create.github.io/bayes-vault](https://iremaydin2909-create.github.io/bayes-vault/) |
-| Kaynak kod | [github.com/iremaydin2909-create/bayes-vault](https://github.com/iremaydin2909-create/bayes-vault) |
+| Canlı uygulama | [https://iremaydin2909-create.github.io/bayes-vault/](https://iremaydin2909-create.github.io/bayes-vault/) |
+| Kaynak kod | [https://github.com/iremaydin2909-create/bayes-vault](https://github.com/iremaydin2909-create/bayes-vault) |
 | Örnek vakalar | [Temel, vaka 5](https://iremaydin2909-create.github.io/bayes-vault/?kasa=temel&vaka=5) ve [Aldatıcı, vaka 22](https://iremaydin2909-create.github.io/bayes-vault/?kasa=aldatici&vaka=22) |
 
 **Problem:** İnsanlar gürültülü bilgiyle karar verirken hem kanıtı yanlış tartar hem ne kadar emin olduklarını yanlış ölçer. Bayes kuralı bunu düzeltir, ama formül olarak öğretildiğinde sezgiye dönüşmesi zordur.
