@@ -300,7 +300,7 @@ Evet, ücretsiz oyun ve ücretli sınıf aracı modeliyle dönüşebilir. Aşağ
 
 Kodun, matematiksel metnin, arayüzün ve bu raporun hazırlanmasında yapay zekâ aracından yararlanıldı. Motorun sonuçları elle çözülmüş örnekler, otomatik testler ve simülasyonla karşılaştırıldı.
 
-**İrem Aydın'ın kontrol ettiği ve değiştirdiği bölümler.** Elle çözülmüş örnekleri kâğıtta çözdüm ve motorun sonuçlarıyla karşılaştırdım. Testleri kendi bilgisayarımda çalıştırdım. Bayes güncellemesini ve EIG hesabını yapan kodu okuyup rapordaki formüllerle eşleştirdim. Rapor ve sunum metnini okuyup düzelttim.
+**İrem Aydın'ın kontrol ettiği ve değiştirdiği bölümler.** Örnekleri kâğıtta çözdüm. Testleri kendi bilgisayarımda çalıştırdım. Bayes güncellemesini ve EIG hesabını yapan kodu okuyup rapordaki formüllerle eşleştirdim. Rapor ve sunum metnini okuyup düzelttim.
 
 ## 13. Erişim
 
