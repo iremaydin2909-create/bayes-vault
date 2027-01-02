@@ -71,15 +71,19 @@ Dosya daha önce GitHub'a yüklendiyse silmek yetmez, çünkü geçmişte kalır
 
 ## 5. GitHub ve Pages
 
+**Durum, 2 Ocak 2027:** Depo ve site yayında; aşağıdaki ilk kurulum adımları yapılmıştır. Bundan sonra yalnızca 5. adımdaki güncelleme komutları gerekir.
+
+Dosyaları GitHub'ın web sayfasına sürükleyerek yükleme. Nokta ile başlayan `.github` ve `.gitignore` bu yolla atlanabiliyor; `.github` olmadan site yayınlanmaz.
+
 1. GitHub'da `bayes-vault` adlı, boş ve herkese açık bir depo oluştur. README ya da lisans ekleme seçeneklerini işaretleme.
-2. `KULLANICI` yerine kendi kullanıcı adını yaz:
+2. Depoyu bağla ve yükle:
 
    ```bash
    git init -b main
    git add .
    git status
    git commit -m "Bayes's Vault ilk sürüm"
-   git remote add origin https://github.com/KULLANICI/bayes-vault.git
+   git remote add origin https://github.com/iremaydin2909-create/bayes-vault.git
    git push -u origin main
    ```
 
@@ -98,7 +102,9 @@ Dosya daha önce GitHub'a yüklendiyse silmek yetmez, çünkü geçmişte kalır
 
 ## 6. Yayın sonrası bağlantı testi
 
-Bağlantıları gizli pencerede aç.
+Kök adres: https://iremaydin2909-create.github.io/bayes-vault/
+
+Bağlantıları gizli pencerede aç. Beşi de 2 Ocak 2027'de canlı sitede denendi ve beklenen sonucu verdi.
 
 | Adresin sonu | Beklenen |
 |---|---|

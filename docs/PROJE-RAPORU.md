@@ -305,7 +305,9 @@ Kodun, matematiksel metnin, arayüzün ve bu raporun hazırlanmasında yapay zek
 ## 13. Erişim
 
 - **GitHub deposu:** [github.com/iremaydin2909-create/bayes-vault](https://github.com/iremaydin2909-create/bayes-vault)
-- **Canlı uygulama:** [DOLDURULACAK]
+- **Canlı uygulama:** [iremaydin2909-create.github.io/bayes-vault](https://iremaydin2909-create.github.io/bayes-vault/)
+- **Örnek vaka:** [Aldatıcı kasa, vaka 22](https://iremaydin2909-create.github.io/bayes-vault/?kasa=aldatici&vaka=22)
+- **İnternetsiz sürüm:** depodaki `dist/bayes-vault.html`
 
 ## Kaynakça
 

@@ -14,9 +14,9 @@ Depodaki kod nihai kapsamı içerir. Alfa tesliminde aynı sürüm gösterilebil
 
 ## Alfa kontrol listesi: 8 Ocak 2027
 
-- [ ] `node scripts/repo-kontrol.mjs` sorun bulmadı, kurtarma kodları proje klasöründe değil
-- [ ] Depo GitHub'a yüklendi, bağlantı gizli pencerede açılıyor
-- [ ] Actions sekmesindeki iş akışı yeşil, Pages adresi açılıyor
+- [x] `node scripts/repo-kontrol.mjs` sorun bulmadı, kurtarma kodları proje klasöründe değil
+- [x] Depo GitHub'a yüklendi, bağlantı gizli pencerede açılıyor
+- [x] Actions sekmesindeki iş akışı yeşil, Pages adresi açılıyor
 - [ ] `npm test` kendi bilgisayarında sıfır hata veriyor
 - [ ] Temel kasada bir vaka baştan sona oynandı
 - [ ] Bir güncelleme kâğıt üzerinde hesaplanıp ekrandakiyle karşılaştırıldı
