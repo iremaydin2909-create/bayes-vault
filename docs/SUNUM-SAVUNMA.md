@@ -12,7 +12,7 @@
 | 4:00–5:15 | Aldatıcı kasa, vaka 22 |
 | 5:15–6:00 | Doğrulama sayfası, 1.000 vaka |
 
-5 dakika varsa son adımı atla. 7 dakika varsa bir izleyiciden Kör modda bir tuş seçmesini iste.
+İlk 15 saniyede ne yapacağını söyle: "Kasanın kuralını sizinle birlikte bulacağız; ama bana yalan söyleyebilir." 5 dakika varsa son adımı atla. 7 dakika varsa bir izleyiciden Kör modda bir tuş seçmesini iste.
 
 ### 1. Temel kasa, vaka 5
 
@@ -36,7 +36,28 @@ Tuşlar sırayla: 24, 1, 23, 2, Kalibrasyon, 10, Kalibrasyon (hepsi normal okuma
 
 Söylenecek cümle: "Sürekli yalan söyleyen bir kaynak, yazı tura atan bir kaynaktan daha bilgilendiricidir."
 
-### 3. Doğrulama sayfası
+### 3. Yedek vakalar
+
+Ana vaka takılırsa ya da bir izleyici "başka bir örnek göster" derse bunları kullan. Yanıtlar oyunun kendisinden alındı; tuşları bu sırayla ve bu okuma türüyle sor.
+
+| Kasa, vaka | Okuma | Tuşlar ve yanıtlar | Sonuç | Ne için |
+|---|---|---|---|---|
+| Temel, 1 | Normal | 2 Ret, 21 Kabul, 9 Ret, 12 Ret | D, 13 ve üzeri: %97,2; 3 enerji kalır | En kısa gösterim, yalan yok |
+| Temel, 4 | Normal | 2 Ret, 21 Ret, 9 Ret, 2 Ret, 18 Ret, 9 Kabul | F, 8 ile 17 arası: %95,2; 1 enerji kalır | Tuş 9'un ilk yanıtı yalan, ikinci soruş düzeltiyor |
+| Aldatıcı, 7 | Normal | 24 Kabul, 2 Kabul, 1 Ret, 23 Ret, 3 Ret, 2 Kabul | A, çift sayılar: %91,5; 8 enerji kalır | Dürüst kasa; vaka 22 ile karşıtlık |
+| Gürültülü, 2 | Hassas | 2 Kabul, 3 Kabul, 24 Kabul, 1 Kabul, 1 Kabul | E, 24'ün bölenleri: %91,9; 14 enerji kalır | Hassas okumanın değdiği kasa |
+
+**Bir şey ters giderse**
+
+| Durum | Yapılacak |
+|---|---|
+| Canlı site açılmıyor | Masaüstündeki `dist/bayes-vault.html` dosyasını aç |
+| Yanlış tuşa bastın | Vaka numarasını yeniden yazıp "Vakayı aç"a bas; vaka baştan aynı başlar |
+| Yanıt tablodakinden farklı | Tuş sırası ya da okuma türü farklıdır; vakayı yeniden aç |
+| Kör mod açık kalmış | Onay kutusunu kaldır; vaka aynı numarayla baştan açılır |
+| Bilgisayar çalışmıyor | 3 ve 7. slaytlardaki ekranlarla anlat |
+
+### 4. Doğrulama sayfası
 
 Elle çözülmüş ilk örneği göster, ardından "1.000 vaka oynat"a bas. Doğruluk ile ortalama güvenin yakınlığını vurgula.
 

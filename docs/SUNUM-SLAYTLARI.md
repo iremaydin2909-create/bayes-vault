@@ -2,7 +2,7 @@
 
 Bu dosya sunumun tek kaynağıdır. `python scripts/build-slides.py` komutu buradan `teslim/Bayes-Vault-Sunum.pptx` dosyasını üretir. Metni burada değiştir, komutu yeniden çalıştır. Grafiklerdeki sayılar `docs/deney-sonuclari.json` dosyasından okunur.
 
-**Kısa rota (yaklaşık 15 dakika):** 5, 6, 7, 11, 12 ve 13. slaytları atla. 7. slaydın içeriği canlı gösterimde zaten anlatılıyor.
+**Kısa rota (yaklaşık 18 dakika; gösterimi 5 dakikada tutarsan 17):** 5, 7 ve 10. slaytları atla. 5 ve 7'nin içeriği canlı gösterimde zaten görülüyor. 11, 12 ve 13. slaytları atlama: yönerge arayüzün, teknik altyapının ve karşılaşılan sorunların sunumda açıklanmasını istiyor.
 
 ## 1. Bayes’s Vault
 
@@ -199,11 +199,11 @@ Doğru açılan kasa oranı, strateji ve kasa başına 5.000 vaka. Standart hata
 
 Vanilla JavaScript ve SVG, çalışma anında dış kütüphane yok. Her yüklemede testler çalışır, geçerse site yayınlanır.
 
-## 13. Üç tasarım kararı geliştirme sırasında değişti
+## 13. Geliştirme sırasında dört sorun çözüldü
 
 - Düzen: kolon
 - Süre: 1 dk
-- Yerleşim: Üç sorun ve çözüm yan yana.
+- Yerleşim: Dört sorun ve çözüm yan yana.
 
 ### Slaytta
 
@@ -211,10 +211,13 @@ Vanilla JavaScript ve SVG, çalışma anında dış kütüphane yok. Her yüklem
 İlk formül ε = 0,5’te süreksizdi. Yerine üç okumanın çoğunluğu geldi: 3ε² − 2ε³
 
 #### Güven puanı
-Yalnız Brier kaybı, düşük olasılıklı kuralı sıfır güvenle seçmeyi ödüllendirir. 2co − c² bu açığı kapatır.
+Brier kaybı, zayıf kuralı sıfır güvenle seçmeyi ödüllendirir. 2co − c² bunu önler.
 
 #### Zorluk sırası
-Simülasyon, Gürültülü kasanın Aldatıcı’dan zor olduğunu gösterdi. Gürültü ve enerji yeniden ayarlandı.
+Simülasyon, Gürültülü kasanın Aldatıcı’dan zor olduğunu gösterdi. Ayarlar değişti.
+
+#### Tek dosya
+Klasör adında boşluk ya da Türkçe harf olunca derleme çöküyordu. Yol dönüşümü düzeltildi.
 
 ## 14. Burada ipucunun güvenilirliği de bir bilinmeyendir
 

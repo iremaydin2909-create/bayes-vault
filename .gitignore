@@ -1,0 +1,23 @@
+# Bağımlılıklar ve geçici çıktılar
+node_modules/
+_site/
+__pycache__/
+.venv/
+*.diff
+~$*
+.DS_Store
+Thumbs.db
+
+# Gizli bilgiler: bunlar hiçbir zaman depoya girmez
+*recovery*code*
+*kurtarma*kod*
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+credentials*.json
+*secret*

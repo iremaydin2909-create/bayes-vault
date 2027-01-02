@@ -157,7 +157,7 @@ def kolon(slide, s):
         x = LEFT + i * (w + gap)
         panel(slide, x, y, w, 3.4, PALE)
         text(slide, head, x + 0.28, y + 0.28, w - 0.5, 0.5, 26, PETROL, True)
-        text(slide, " ".join(body), x + 0.28, y + 0.98, w - 0.5, 2.2, 21, PETROL)
+        text(slide, " ".join(body), x + 0.28, y + 0.98, w - 0.5, 2.2, 21 if count < 4 else 19, PETROL)
 
 
 def gorsel(slide, s):
@@ -333,7 +333,7 @@ def main():
     TARGET.parent.mkdir(exist_ok=True)
     deck.save(str(TARGET))
     total = sum(s["minutes"] for s in slides)
-    short = total - sum(slides[i - 1]["minutes"] for i in (5, 6, 7, 11, 12, 13))
+    short = total - sum(slides[i - 1]["minutes"] for i in (5, 7, 10))
     print(f"{TARGET.relative_to(ROOT)} yazıldı: {len(slides)} slayt, tam {total:g} dk, kısa rota {short:g} dk")
 
 

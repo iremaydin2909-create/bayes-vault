@@ -7,6 +7,12 @@ Bazen yalan söyleyen bir kasaya karşı oynanan olasılıksal çıkarım oyunu.
 **İrem Aydın, 2544001003**
 SSD 1214 Matematiksel Düşünme ile Dijital Modelleme, 2026–2027 Güz, Öğr. Gör. Mehmet Nuri Öğüt
 
+| Bağlantı | Adres |
+|---|---|
+| Canlı uygulama | [EKLE] |
+| Kaynak kod | [github.com/iremaydin2909-create/bayes-vault](https://github.com/iremaydin2909-create/bayes-vault) |
+| Örnek vaka | [EKLE], örneğin `https://iremaydin2909-create.github.io/bayes-vault/?kasa=temel&vaka=5` |
+
 **Problem:** İnsanlar gürültülü bilgiyle karar verirken hem kanıtı yanlış tartar hem ne kadar emin olduklarını yanlış ölçer. Bayes kuralı bunu düzeltir, ama formül olarak öğretildiğinde sezgiye dönüşmesi zordur.
 **Hedef kitle:** Olasılık dersi alan lise ve üniversite öğrencileri, öğretmenleri ve mantık oyunu sevenler.
 
@@ -17,7 +23,8 @@ SSD 1214 Matematiksel Düşünme ile Dijital Modelleme, 2026–2027 Güz, Öğr.
 **Kaynak koddan:** Node.js 20 ya da üstü gerekir. Oyunun çalışma anında dış bağımlılığı yoktur.
 
 ```bash
-npm start        # http://localhost:8080
+node --version   # v20 ya da üstü olmalı
+npm start        # http://localhost:8080, durdurmak için Ctrl+C
 npm test         # matematik ve oyun testleri
 npm run experiment   # rapordaki deneyleri yeniden üretir
 ```
@@ -118,6 +125,7 @@ bayes-vault/
 │   ├── serve.mjs                  A  yerel sunucu
 │   ├── build-single.mjs           N  tek dosyalık sürüm
 │   ├── source-hash.mjs            N  dist güncellik özeti
+│   ├── repo-kontrol.mjs           N  yükleme öncesi gizli bilgi ve dist denetimi
 │   ├── experiment.mjs             N  rapor deneyleri
 │   ├── build-report.py            N  DOCX ve PDF rapor
 │   └── build-slides.py            N  PPTX sunum
@@ -129,7 +137,11 @@ bayes-vault/
 │   ├── ALFA-VE-YOL-HARITASI.md    A
 │   ├── PROJE-RAPORU.md            N  raporun kaynağı
 │   ├── SUNUM-SLAYTLARI.md         N  sunumun kaynağı
-│   ├── SUNUM-SAVUNMA.md           N  gösterim ve soru notları
+│   ├── SUNUM-SAVUNMA.md           N  gösterim, yedek vakalar ve soru kartları
+│   ├── KONUSMA-METNI.md           N  slayt sırasına göre kısa konuşma
+│   ├── KULLANICI-DENEMESI.md      N  deneme kaydı ve rapora işleme
+│   ├── RAPOR-TASLAKLARI.md        N  raporun 12 ve 13. bölümü için taslak
+│   ├── TESLIM-REHBERI.md          N  doğrulama ve yayın komutları
 │   ├── deney-sonuclari.json       N
 │   └── ekran.png, tahta.png,      N
 │       kadran.png, duyarlilik.png
@@ -141,20 +153,26 @@ bayes-vault/
 Git kurulu olmalı. İş akışı testleri çalıştırır; test kalırsa site yayınlanmaz.
 
 1. GitHub'da `bayes-vault` adlı boş ve herkese açık bir depo oluştur.
-2. Bu klasörde çalıştır (`KULLANICI` yerine kendi kullanıcı adını yaz):
+2. Bu klasörde çalıştır:
 
    ```bash
+   node scripts/repo-kontrol.mjs
    git init -b main
    git add .
+   git status
    git commit -m "Bayes's Vault ilk sürüm"
-   git remote add origin https://github.com/KULLANICI/bayes-vault.git
+   git remote add origin https://github.com/iremaydin2909-create/bayes-vault.git
    git push -u origin main
    ```
 
-3. Depoda **Settings → Pages → Build and deployment → Source** alanını **GitHub Actions** yap.
-4. İlk çalıştırma, Pages henüz açık olmadığı için kırmızı görünebilir. **Actions** sekmesinde o çalıştırmayı açıp **Re-run all jobs** de. Yeşil olunca site `https://KULLANICI.github.io/bayes-vault/` adresinde yayınlanır.
+   `git status` listesinde tanımadığın bir dosya varsa commit etme. GitHub kurtarma kodlarını ve parolaları bu klasörde tutma.
 
-Sonraki değişikliklerde `git add .`, `git commit -m "Açıklama"` ve `git push` yeterlidir; site kendiliğinden yenilenir.
+3. Depoda **Settings → Pages → Build and deployment → Source** alanını **GitHub Actions** yap.
+4. İlk çalıştırma, Pages henüz açık olmadığı için kırmızı görünebilir. **Actions** sekmesinde o çalıştırmayı açıp **Re-run all jobs** de. Yeşil olunca site `https://iremaydin2909-create.github.io/bayes-vault/` adresinde yayınlanır.
+
+Sonraki değişikliklerde `node scripts/repo-kontrol.mjs`, `git add .`, `git commit -m "Açıklama"` ve `git push` yeterlidir; site kendiliğinden yenilenir.
+
+Ayrıntılı doğrulama ve bağlantı testleri: [docs/TESLIM-REHBERI.md](docs/TESLIM-REHBERI.md)
 
 ## Lisans
 

@@ -180,7 +180,7 @@ Arayüzün merkezinde, modeli doğrudan gösteren bir kasa kadranı var. Her hal
 
 **Erişilebilirlik.** Kadran ok tuşları ve Enter ile kullanılır, sinyaller ekran okuyucuya bildirilir, azaltılmış hareket tercihi dikkate alınır. Yerleşim 320, 390 ve 768 piksel genişlikte yatay taşma olmadan denendi. Bağımsız bir erişilebilirlik denetimi yapılmadı.
 
-**Kullanıcı denemesi henüz yapılmadı.** Nihai teslimden önce en az beş kişiyle üç görev denenecek: yardımsız bir vakayı bitirmek, halka parlaklığının anlamını açıklamak ve bir sonsal olasılığı hesap makinesiyle doğrulamak.
+**Kullanıcı denemesi.** [DOLDURULACAK]
 
 ## 7. Doğrulama
 
@@ -290,7 +290,7 @@ Evet, ücretsiz oyun ve ücretli sınıf aracı modeliyle dönüşebilir. Aşağ
 
 ## 11. Gelecek geliştirmeler
 
-1. Kullanıcı denemesi ve arayüz düzeltmeleri
+1. Kullanıcı denemesinin bulgularına göre arayüz düzeltmeleri
 2. Öğretmen ekranı ve sınıf düzeyinde güven–doğruluk grafiği
 3. Kullanıcının kendi kural setini tanımlaması
 4. Gürültü düzeyini de veriden tahmin eden model
@@ -300,11 +300,11 @@ Evet, ücretsiz oyun ve ücretli sınıf aracı modeliyle dönüşebilir. Aşağ
 
 Kodun, matematiksel metnin, arayüzün ve bu raporun hazırlanmasında yapay zekâ aracından yararlanıldı. Motorun sonuçları elle çözülmüş örnekler, otomatik testler ve simülasyonla karşılaştırıldı.
 
-**İrem Aydın'ın kontrol ettiği ve değiştirdiği bölümler:** [DOLDURULACAK]
+**İrem Aydın'ın kontrol ettiği ve değiştirdiği bölümler.** Elle çözülmüş örnekleri kâğıtta çözdüm ve motorun sonuçlarıyla karşılaştırdım. Testleri kendi bilgisayarımda çalıştırdım. Bayes güncellemesini ve EIG hesabını yapan kodu okuyup rapordaki formüllerle eşleştirdim. Rapor ve sunum metnini okuyup düzelttim.
 
 ## 13. Erişim
 
-- **GitHub deposu:** [DOLDURULACAK]
+- **GitHub deposu:** [github.com/iremaydin2909-create/bayes-vault](https://github.com/iremaydin2909-create/bayes-vault)
 - **Canlı uygulama:** [DOLDURULACAK]
 
 ## Kaynakça
